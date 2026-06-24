@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>عباس الربيعي — ناقد سينمائي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0d0d0d;
+      --paper:  #f5f2ed;
+      --mist:   #e2ddd6;
+      --red:    #c0392b;
+      --dim:    #6b6760;
+      --white:  #ffffff;
+      --reel:   #1a1a1a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,57,43,0.3);
+    }
+    .nav-logo {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 900; font-size: 1.3rem;
+      color: var(--white); text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: rgba(255,255,255,.6);
+      font-size: 0.88rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--ink);
+      display: grid; place-items: center;
+      padding: 8rem 4rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* film grain texture */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; opacity: .6;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(192,57,43,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* filmstrip strips on sides */
+    .film-strip {
+      position: absolute; top: 0; bottom: 0; width: 48px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #1a1a1a 0px, #1a1a1a 32px,
+        #0d0d0d 32px, #0d0d0d 48px
+      );
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .film-strip.right { right: 0; }
+    .film-strip.left { left: 0; }
+    .film-strip::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 6px,
+        rgba(255,255,255,.07) 6px, rgba(255,255,255,.07) 10px,
+        transparent 10px, transparent 40px
+      );
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.8rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block;
+      width: 32px; height: 1px; background: var(--red);
+    }
+    .hero-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--white);
+      letter-spacing: -.03em;
+      margin-bottom: 1rem;
+    }
+    .hero-name span { color: var(--red); }
+    .hero-title {
+      font-size: 1rem; font-weight: 300;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .08em;
+      margin-bottom: 1.6rem;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 3rem;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem;
+      margin-bottom: 3rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .hero-stat { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+    .hero-stat-num {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 2rem; font-weight: 900; color: var(--red);
+    }
+    .hero-stat-lbl { font-size: .78rem; color: rgba(255,255,255,.45); letter-spacing: .06em; }
+
+    .hero-cta {
+      display: inline-flex; gap: 1rem;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      padding: .85rem 2.2rem;
+      border-radius: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-size: .92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: all .2s;
+      border: 2px solid transparent;
+      letter-spacing: .04em;
+    }
+    .btn-primary { background: var(--red); color: var(--white); }
+    .btn-primary:hover { background: #a93226; }
+    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,.3); }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.3); font-size: .75rem; z-index: 1;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(192,57,43,.8), transparent);
+      animation: scrollDown 1.6s ease-in-out infinite;
+    }
+    @keyframes scrollDown { 0%,100%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--red); margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-body {
+      color: var(--dim); font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.3fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .cinema-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--reel);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cinema-frame .clapboard {
+      font-size: 5rem; opacity: .25;
+    }
+    /* filmstrip holes */
+    .cinema-frame::before {
+      content: '';
+      position: absolute; top: 0; bottom: 0; right: 0; width: 20px;
+      background: repeating-linear-gradient(
+        to bottom, transparent 0, transparent 10px,
+        rgba(255,255,255,.15) 10px, rgba(255,255,255,.15) 16px,
+        transparent 16px, transparent 26px
+      );
+    }
+    .cinema-frame::after {
+      content: '';
+      position: absolute; top: 0; bottom: 0; left: 0; width: 20px;
+      background: repeating-linear-gradient(
+        to bottom, transparent 0, transparent 10px,
+        rgba(255,255,255,.15) 10px, rgba(255,255,255,.15) 16px,
+        transparent 16px, transparent 26px
+      );
+    }
+    .about-accent-line {
+      position: absolute; bottom: -16px; right: -16px;
+      width: 80%; height: 80%;
+      border: 2px solid var(--red);
+      border-radius: 2px; z-index: -1;
+    }
+
+    .about-text .section-body { max-width: 480px; margin-bottom: 1.2rem; }
+    .about-quote {
+      border-right: 3px solid var(--red);
+      padding-right: 1.2rem;
+      margin: 1.5rem 0 2rem;
+      font-style: italic;
+      color: var(--dim);
+      font-size: .95rem;
+      line-height: 1.7;
+    }
+
+    /* ── WHAT I DO ── */
+    .services { background: var(--paper); }
+    .services-inner { max-width: 1080px; margin: 0 auto; }
+    .services-header { margin-bottom: 3rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+    .svc-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-radius: 6px;
+      padding: 2rem 1.8rem;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .svc-card::before {
+      content: ''; position: absolute;
+      top: 0; right: 0; left: 0; height: 3px;
+      background: var(--red);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform .3s;
+    }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-card:hover { border-color: rgba(192,57,43,.2); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.07); }
+    .svc-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .svc-name { font-weight: 700; font-size: 1rem; margin-bottom: .5rem; }
+    .svc-desc { font-size: .875rem; color: var(--dim); line-height: 1.65; }
+
+    /* ── INSTAGRAM ── */
+    .instagram { background: var(--ink); color: var(--white); }
+    .instagram-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .instagram .section-title { color: var(--white); }
+    .instagram .section-body { color: rgba(255,255,255,.55); max-width: 420px; margin-bottom: 2rem; }
+    .ig-badge {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .ig-icon { font-size: 2rem; }
+    .ig-info { display: flex; flex-direction: column; }
+    .ig-handle { font-weight: 700; color: var(--white); font-size: 1rem; }
+    .ig-followers { font-size: .82rem; color: rgba(255,255,255,.45); margin-top: .1rem; }
+    .ig-followers span { color: var(--red); font-weight: 700; }
+
+    .ig-preview {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: .6rem;
+    }
+    .ig-cell {
+      aspect-ratio: 1;
+      background: rgba(255,255,255,.05);
+      border-radius: 4px;
+      display: grid; place-items: center;
+      font-size: 1.8rem;
+      border: 1px solid rgba(255,255,255,.08);
+      transition: background .2s;
+    }
+    .ig-cell:hover { background: rgba(192,57,43,.15); }
+
+    /* ── FAVORITE FILM ── */
+    .fav-film { background: var(--white); }
+    .fav-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 340px 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .fav-poster {
+      position: relative;
+      border-radius: 4px; overflow: visible;
+    }
+    .fav-poster img {
+      width: 100%; border-radius: 4px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.2);
+      display: block;
+    }
+    .fav-poster-fallback {
+      width: 100%; aspect-ratio: 2/3;
+      background: var(--reel);
+      border-radius: 4px;
+      font-size: 5rem;
+      align-items: center; justify-content: center;
+    }
+    .fav-rating {
+      position: absolute; bottom: -14px; right: 16px;
+      background: var(--red); color: var(--white);
+      font-size: .85rem; font-weight: 700;
+      padding: .4rem 1rem; border-radius: 3px;
+      letter-spacing: .06em;
+    }
+    .fav-meta {
+      display: flex; flex-wrap: wrap; gap: .8rem;
+      margin-top: 1rem;
+    }
+    .fav-meta span {
+      font-size: .8rem; color: var(--dim);
+      background: var(--paper);
+      padding: .3rem .8rem; border-radius: 99px;
+      border: 1px solid var(--mist);
+    }
+
+    @media (max-width: 768px) {
+      .fav-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .fav-poster { max-width: 260px; margin: 0 auto; }
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--paper); }
+    .contact-inner { max-width: 620px; margin: 0 auto; text-align: center; }
+    .contact-inner .section-body { margin: 0 auto 2.5rem; }
+    .contact-links {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 1rem;
+    }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 1.8rem;
+      border: 1.5px solid var(--mist);
+      border-radius: 5px;
+      text-decoration: none; color: var(--ink);
+      font-size: .9rem; font-weight: 600;
+      transition: all .2s;
+    }
+    .contact-link:hover { border-color: var(--red); color: var(--red); }
+    .contact-link.ig-link {
+      background: var(--red); color: var(--white); border-color: var(--red);
+    }
+    .contact-link.ig-link:hover { background: #a93226; border-color: #a93226; color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080808; color: rgba(255,255,255,.3);
+      text-align: center; padding: 2rem 4rem;
+      font-size: .8rem;
+    }
+    footer span { color: var(--red); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .film-strip { display: none; }
+      .hero, section { padding-right: 1.5rem; padding-left: 1.5rem; }
+      .about-grid, .instagram-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">عباس <span>الربيعي</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">من أنا</a></li>
+    <li><a href="#services">ما أقدمه</a></li>
+    <li><a href="#instagram">إنستاغرام</a></li>
+    <li><a href="#favorite">فيلمي المفضل</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="film-strip right"></div>
+  <div class="film-strip left"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">ناقد سينمائي</div>
+    <h1 class="hero-name">عباس <span>الربيعي</span></h1>
+    <p class="hero-title">FILM CRITIC · CONTENT CREATOR</p>
+    <p class="hero-sub">أكتب عن السينما لأن الأفلام ليست مجرد ترفيه — إنها مرايا تعكس الإنسان في أعمق حالاته.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">13K</span>
+        <span class="hero-stat-lbl">متابع على إنستاغرام</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">🎬</span>
+        <span class="hero-stat-lbl">محتوى سينمائي</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">★★★★</span>
+        <span class="hero-stat-lbl">نقد موثوق</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#instagram" class="btn btn-primary">📸 تابعني على إنستاغرام</a>
+      <a href="#about" class="btn btn-outline">اعرف أكثر</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>مرر للأسفل</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual fade-up">
+      <div class="cinema-frame">
+        <span class="clapboard">🎬</span>
+      </div>
+      <div class="about-accent-line"></div>
+    </div>
+    <div class="about-text fade-up">
+      <p class="section-label">من أنا</p>
+      <h2 class="section-title">أشاهد الأفلام<br/>بعيون ناقد</h2>
+      <p class="section-body">أنا عباس الربيعي، مختص في السينما ومراجعة الأفلام. شغفي بالسابع من الفنون دفعني لبناء منصة محتوى سينمائي أصيلة تجمع بين العمق النقدي والأسلوب الجذاب.</p>
+      <blockquote class="about-quote">
+        "الفيلم الجيد لا يُنسى — والنقد الجيد يجعلك تراه من جديد بعيون مختلفة."
+      </blockquote>
+      <p class="section-body">أسعى في كل مراجعة إلى كشف ما وراء الكادر: الرمزية، الإخراج، الأداء، والرسالة. لأن كل فيلم عالم قائم بذاته يستحق أن يُفهم.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header fade-up">
+      <p class="section-label">ما أقدمه</p>
+      <h2 class="section-title">محتوى سينمائي متنوع</h2>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card fade-up">
+        <div class="svc-icon">🎥</div>
+        <div class="svc-name">مراجعات الأفلام</div>
+        <div class="svc-desc">تحليل نقدي معمّق للأفلام الجديدة والكلاسيكية مع تقييم موضوعي وصادق.</div>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon">🎭</div>
+        <div class="svc-name">تحليل المخرجين</div>
+        <div class="svc-desc">استعراض أسلوب المخرجين وبصمتهم الفنية ورحلتهم في عالم السينما.</div>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon">📽️</div>
+        <div class="svc-name">توصيات سينمائية</div>
+        <div class="svc-desc">قوائم مختارة بعناية لأفلام تستحق المشاهدة حسب المزاج والاهتمام.</div>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon">🌍</div>
+        <div class="svc-name">سينما عالمية</div>
+        <div class="svc-desc">تغطية للسينما العالمية من هوليوود إلى السينما المستقلة والأوروبية والآسيوية.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram" id="instagram">
+  <div class="instagram-inner">
+    <div class="fade-up">
+      <p class="section-label">منصتي</p>
+      <h2 class="section-title">تابعني على<br/>إنستاغرام</h2>
+      <p class="section-body">أنشر يومياً محتوى سينمائياً راقياً من مراجعات وتحليلات وتوصيات. انضم إلى مجتمع يحب السينما.</p>
+      <div class="ig-badge">
+        <span class="ig-icon">📸</span>
+        <div class="ig-info">
+          <span class="ig-handle">@filmographi.c</span>
+          <span class="ig-followers"><span>13,000+</span> متابع</span>
+        </div>
+      </div>
+      <br/>
+      <a href="https://www.instagram.com/filmographi.c?igsh=MTRocjFmdnNsMmRpcw==" target="_blank" class="btn btn-primary">زيارة الصفحة ↗</a>
+    </div>
+    <div class="ig-preview fade-up">
+      <div class="ig-cell">🎬</div>
+      <div class="ig-cell">⭐</div>
+      <div class="ig-cell">🎭</div>
+      <div class="ig-cell">📽️</div>
+      <div class="ig-cell">🏆</div>
+      <div class="ig-cell">🎞️</div>
+      <div class="ig-cell">🌟</div>
+      <div class="ig-cell">🎪</div>
+      <div class="ig-cell">🎥</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAVORITE FILM -->
+<section class="fav-film" id="favorite">
+  <div class="fav-inner">
+    <div class="fav-poster fade-up">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/b/b5/12_Angry_Men_%281957_film_poster%29.jpg"
+        alt="12 Angry Men 1957 Poster"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="fav-poster-fallback" style="display:none;">🎬</div>
+      <div class="fav-rating">★★★★★</div>
+    </div>
+    <div class="fav-text fade-up">
+      <p class="section-label">فيلمي المفضل</p>
+      <h2 class="section-title">12 Angry Men<br/><span style="font-size:1.4rem;color:var(--red);">اثنا عشر رجلاً غاضباً</span></h2>
+      <div class="fav-meta">
+        <span>🎬 إخراج: Sidney Lumet</span>
+        <span>📅 1957</span>
+        <span>⏱ 96 دقيقة</span>
+        <span>🏆 أوسكار</span>
+      </div>
+      <p class="section-body" style="margin-top:1.2rem;">
+        فيلم استثنائي يجري كله تقريباً داخل غرفة واحدة — غرفة هيئة المحلفين. هنري فوندا يجسّد صوت العقل وحيداً في مواجهة أحد عشر رجلاً مقتنعين بالإدانة. الفيلم درس عميق في قوة الحوار، تحدي الأحكام المسبقة، والشجاعة في مواجهة الأغلبية.
+      </p>
+      <blockquote class="about-quote" style="margin-top:1.5rem;">
+        "هذا الفيلم يثبت أن الدراما الحقيقية لا تحتاج إلى مشاهد مبهرة — تحتاج فقط إلى أفكار صادقة وممثلين عظماء."
+        <br/><small>— عباس الربيعي</small>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">تواصل معي</p>
+    <h2 class="section-title fade-up">هل تريد التعاون<br/>أو الاستفسار؟</h2>
+    <p class="section-body fade-up">سواء كنت تريد مراجعة فيلم، تعاوناً، أو مجرد نقاش سينمائي — أنا هنا.</p>
+    <div class="contact-links fade-up">
+      <a href="https://www.instagram.com/filmographi.c?igsh=MTRocjFmdnNsMmRpcw==" target="_blank" class="contact-link ig-link">📸 إنستاغرام</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© ٢٠٢٦ <span>عباس الربيعي</span> — جميع الحقوق محفوظة · filmographi.c</p>
+</footer>
+
+<script>
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => io.observe(el));
+
+  document.querySelectorAll('.services-grid, .ig-preview').forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+</script>
+</body>
+</html>
